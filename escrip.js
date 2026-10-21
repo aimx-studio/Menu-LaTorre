@@ -250,6 +250,29 @@ const infoNequi = document.getElementById("infoNequi");
 const infoBanco = document.getElementById("infoBanco");
 const infoDaviplata = document.getElementById("infoDaviplata");
 const infoCrediSevir = document.getElementById("infoCrediSevir");
+if(tipoPago && infoCrediSevir && !document.getElementById("infoLlave")){
+
+tipoPago.appendChild(new Option("Llave","Llave"));
+
+const bloqueLlave = document.createElement("div");
+bloqueLlave.id = "infoLlave";
+bloqueLlave.style.cssText = "display:none; text-align:center;";
+bloqueLlave.innerHTML = `
+  <p>Escanea el QR para pagar con Llave</p>
+  <img src="qr.jpg" alt="QR Llave" style="max-width:260px; width:100%; border-radius:12px;">
+  <br>
+  <a href="qr.jpg" download="QR-Llave-La-Torre.jpg"
+     style="display:inline-block; margin-top:10px; padding:10px 18px;
+            background:#c62828; color:#fff; border-radius:10px;
+            text-decoration:none; font-weight:600;">
+    ⬇️ Descargar QR
+  </a>`;
+
+infoCrediSevir.insertAdjacentElement("afterend", bloqueLlave);
+
+}
+
+const infoLlave = document.getElementById("infoLlave");
 const efectivoField = document.getElementById("efectivoField");
 
 if(!tipoPago) return;
@@ -261,6 +284,7 @@ infoNequi.style.display="none";
 infoBanco.style.display="none";
 infoDaviplata.style.display="none";
 infoCrediSevir.style.display="none";
+if(infoLlave) infoLlave.style.display="none";
 efectivoField.style.display="none";
 
 if(this.value==="Efectivo"){
@@ -285,6 +309,11 @@ infoDaviplata.style.display="block";
 if(this.value==="CrediSevir"){
 infoPago.style.display="block";
 infoCrediSevir.style.display="block";
+}
+
+if(this.value==="Llave"){
+infoPago.style.display="block";
+if(infoLlave) infoLlave.style.display="block";
 }
 
 });
