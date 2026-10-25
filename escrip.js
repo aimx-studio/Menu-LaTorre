@@ -246,8 +246,7 @@ document.addEventListener("DOMContentLoaded",function(){
 const tipoPago = document.getElementById("tipoPago");
 
 const infoPago = document.getElementById("infoPago");
-const infoNequi = document.getElementById("infoNequi");
-const infoBanco = document.getElementById("infoBanco");
+
 const infoDaviplata = document.getElementById("infoDaviplata");
 const infoCrediSevir = document.getElementById("infoCrediSevir");
 if(tipoPago && infoCrediSevir && !document.getElementById("infoLlave")){
@@ -280,8 +279,7 @@ if(!tipoPago) return;
 tipoPago.addEventListener("change",function(){
 
 infoPago.style.display="none";
-infoNequi.style.display="none";
-infoBanco.style.display="none";
+
 infoDaviplata.style.display="none";
 infoCrediSevir.style.display="none";
 if(infoLlave) infoLlave.style.display="none";
@@ -291,15 +289,7 @@ if(this.value==="Efectivo"){
 efectivoField.style.display="block";
 }
 
-if(this.value==="Nequi"){
-infoPago.style.display="block";
-infoNequi.style.display="block";
-}
 
-if(this.value==="Bancolombia"){
-infoPago.style.display="block";
-infoBanco.style.display="block";
-}
 
 if(this.value==="Daviplata"){
 infoPago.style.display="block";
